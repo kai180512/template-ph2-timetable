@@ -23,3 +23,15 @@ Route::post('/entries', [
 Route::get('/entries',[
     TimetableEntryController::class, 'index'
 ]);
+
+Route::GET('/entries/{id}/edit',[
+    TimetableEntryController::class, 'edit'
+]);
+
+Route::PUT('/entries/{id}',[
+    TimetableEntryController::class, 'update'
+]);
+
+Route::delete('/entries/{id}',[
+    TimetableEntryController::class, 'destroy'
+]);
