@@ -16,6 +16,7 @@
         <th class="border border-gray-300 px-4 py-2">時限</th>
         <th class="border border-gray-300 px-4 py-2">授業名</th>
         <th class="border border-gray-300 px-4 py-2">教室</th>
+        <th>操作</th>
     </tr>
     @foreach($entries as $entry)
     <tr>
@@ -23,6 +24,15 @@
         <td>{{ $entry->period }}</td>
         <td>{{ $entry->title }}</td>
         <td>{{ $entry->room }}</td>
+        <td>
+            <a href="/entries/{{ $entry->id }}/edit">編集</a>
+
+            <form action="/entries/{{ $entry->id }}" method="POST">
+                @csrf
+                @method('DELETE')
+                <button type="submit">削除</button>
+            </form>
+        </td>
     </tr>
     @endforeach
 
